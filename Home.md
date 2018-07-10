@@ -26,4 +26,4 @@ python3 duplicates.py
 
 Set cleanup=True to remove redundant data
 
-## Python 3 and requests package are required
+#### Python 3 and requests package are required
