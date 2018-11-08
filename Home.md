@@ -5,7 +5,7 @@ Upon initialization Bearer tocken is obtained and used for all subsequent calls
 
 Usage: 
 ```
-    from bds_hub_api import HubInstance
+    from blackduck.HubRestApi import HubInstance
     
     username="sysadmin"
     password="blackduck"
