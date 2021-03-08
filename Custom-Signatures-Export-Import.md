@@ -115,7 +115,7 @@ python3 /Users/kumykov/git/hub-rest-api-python/examples/custom_signatures_export
 Note that this command uses output of the previous command as input.
 This command will create a project structure as necessary and mark projects listed in the metadata.json as custom signatures.
 
-The it will upload .bdio files to the destination server.
+Then it will upload .bdio files to the destination server.
 
 Once processing is complete, custom signatures will be ready to use.
 
