@@ -58,6 +58,9 @@ Save the token and provide it to Client. In the following example, the token is 
 
 Blackduck's REST API provides a way to discover and traverse available resources identified by name. To take advantage of this mechanism, Client provides two key methods: **list_resources()** and **get_resource()**
 
+    def list_resources(parent=None)
+        # parent (json/dict) = if None, list root level resources
+
 To fetch what public resources are available, use the method list_resources() which returns a Python dict.
 
     from pprint import pprint
@@ -82,6 +85,11 @@ To see the URL for the resource itself use the 'href' key:
 ## <a name="get_resource">Get Resource</a>
 
 To fetch a resource use get_resource(name). Pass in the name (str) provided by an earlier list_resources() call.
+
+    def get_resource(name, parent=None, items=True)
+        # name (str) = resource name
+        # parent (json/dict) = if None, get resource at root level
+        # items (bool) = get all items via generator
 
 If the resource is paginated it will automatically return a [generator](https://wiki.python.org/moin/Generators) that will fetch items as required and eventually will return all items. This generator can naturally be used in a for loop:
 
