@@ -156,13 +156,14 @@ However, it is still possible to authenticate via username/password if required:
         format='[%(asctime)s] {%(module)s:%(lineno)d} %(levelname)s - %(message)s'
     )
 
+    verify = False  # TLS certificate verification
     base_url = "https://your.blackduck.url"
-    session = HubSession(base_url, timeout=15.0, retries=3, verify=False)
+    session = HubSession(base_url, timeout=15.0, retries=3, verify=verify)
     auth = CookieAuth(session, username="sysadmin", password="PASSWORD")
 
     bd = Client(
         base_url=base_url,
         session=session,
         auth=auth,
-        # verify=False  # TLS certificate verification
+        verify=verify
     )
