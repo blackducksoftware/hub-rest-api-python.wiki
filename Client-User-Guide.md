@@ -26,11 +26,13 @@ Python 3 is required. Use pip to install the library from [PyPI](https://pypi.or
 
 `pip install blackduck`
 
+
 # <a name="quickstart">Quickstart</a>
 
 ## <a name="authenticate">Authenticate</a>
 
 First generate an access token from Blackduck's UI: My Access Tokens
+
 Save the token and provide it to Client. In the following example, the token is saved to an environment variable: blackduck_token
 
     from blackduck import Client
@@ -50,6 +52,7 @@ Save the token and provide it to Client. In the following example, the token is 
 
     for project in bd.get_resource('projects'):
         print(project.get('name'))
+
 
 ## <a name="list_resources">List Resources</a>
 
