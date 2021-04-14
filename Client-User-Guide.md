@@ -132,7 +132,7 @@ Generally "application/json" instructs the REST API to use the most recent exter
 
 ## <a name="direct">Direct Request</a>
 
-The session object can be accessed directly and this allows users to craft URLs as desired and send the request. It is expected that the user provides any headers and handles the response. See the very excellent [Requests documentation](https://docs.python-requests.org/en/latest/user/quickstart).
+The underlying session can be accessed directly and this allows a user to customize the URL directly to send an arbitrary request. It is expected that the user provides any headers and handles the response object. See the very excellent [Requests documentation](https://docs.python-requests.org/en/latest/user/quickstart).
 
     response = bd.session.get("/api/projects?offset=0&limit=10")
 
@@ -140,7 +140,7 @@ The session object can be accessed directly and this allows users to craft URLs 
     d = response.json()
     items = d['items']
 
-Additionally to see the requests, set the logging level to DEBUG
+Additionally to see the requests sent to the server, set the logging level to DEBUG
 
     logging.basicConfig(
         level=logging.DEBUG,
