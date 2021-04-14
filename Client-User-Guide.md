@@ -83,7 +83,7 @@ To see the URL for the resource itself use the 'href' key:
 
 To fetch a resource use get_resource(name). Pass in the name (str) provided by an earlier list_resources() call.
 
-If the resource is paginated it will automatically return a generator that will return all items. This generator can naturally be used in a for loop:
+If the resource is paginated it will automatically return a [generator](https://wiki.python.org/moin/Generators) that will fetch items as required and eventually will return all items. This generator can naturally be used in a for loop:
 
     for project in bd.get_resource('projects'):
         print(project['name'])
@@ -136,7 +136,7 @@ Additionally to see the requests, set the logging level to DEBUG
 
     logging.basicConfig(
         level=logging.DEBUG,
-        format='[%(asctime)s] {%(module)s:%(lineno)d} %(levelname)s - %(message)s'
+        ...
     )
 
 
