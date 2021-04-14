@@ -10,13 +10,156 @@ It is designed to provide a solid foundation especially suited for long-running 
 
 ## Table of Contents
 
-* Installation
-* Quickstart
-  * Authenticate
-  * List Resources
-  * Get Resource
-  * Direct Request 
-* Advanced Usage
-  * Media Types
-  * Password Authentication
-* API Reference
+* [Installation](#installation)
+* [Quickstart](#quickstart)
+  * [Authenticate](#authenticate)
+  * [List Resources](#list_resources)
+  * [Get Resource](#get_resource)
+* [Advanced Usage](#advanced)
+  * [Media Types](#media)
+  * [Direct Request](#direct) 
+  * [Password Authentication](#password)
+
+# <a name="installation">Installation</a>
+
+Python 3 is required. Use pip to install the library from [PyPI](https://pypi.org/project/blackduck).
+
+`pip install blackduck`
+
+# <a name="quickstart">Quickstart</a>
+
+## <a name="authenticate">Authenticate</a>
+
+First generate an access token from Blackduck's UI: My Access Tokens
+Save the token and provide it to Client. In the following example, the token is saved to an environment variable: blackduck_token
+
+    from blackduck import Client
+    import logging
+    import os
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format='[%(asctime)s] {%(module)s:%(lineno)d} %(levelname)s - %(message)s'
+    )
+
+    bd = Client(
+        token=os.environ.get('blackduck_token'),
+        base_url="https://your.blackduck.url",
+        # verify=False  # TLS certificate verification
+    )
+
+    for project in bd.get_resource('projects'):
+        print(project.get('name'))
+
+## <a name="list_resources">List Resources</a>
+
+Blackduck's REST API provides a way to discover and traverse available resources identified by name. To take advantage of this mechanism, Client provides two key methods: **list_resources()** and **get_resource()**
+
+To fetch what public resources are available, use the method list_resources() which returns a Python dict.
+
+    from pprint import pprint
+
+    pprint(bd.list_resources())  # resources available at the root level
+
+For an object returned from get_resource(), one can invoke list_resources() on it to see what sub-resources are available.
+
+    from pprint import pprint
+    import sys
+
+    for project in bd.get_resource('projects'):
+        pprint(bd.list_resources(project))
+        sys.exit(0)
+
+To see the URL for the resource itself use the 'href' key:
+
+    resources_dict = bd.list_resources(project)
+    print(resources_dict['href'])
+
+
+## <a name="get_resource">Get Resource</a>
+
+To fetch a resource use get_resource(name). Pass in the name (str) provided by an earlier list_resources() call.
+
+If the resource is paginated it will automatically return a generator that will return all items. This generator can naturally be used in a for loop:
+
+    for project in bd.get_resource('projects'):
+        print(project['name'])
+
+To fetch a sub-resource, pass in the parent. To get the versions for each project:
+
+    for project in bd.get_resource('projects'):
+        print(project['name'])
+        for version in bd.get_resource('versions', project):
+            print(version['versionName'])
+
+If the resource is not paginated pass items=False and a dict will be returned:
+
+    bd.get_resource('maxSnippetFileSize', items=False)
+
+
+# <a name="advanced">Advanced Usage</a>
+
+This covers a few key advanced topics that are relevant to a user more familiar with the REST API.
+
+## <a name="media">Media Types</a>
+
+By default, the following media type headers are sent with every get_resource() call:
+
+    headers = {
+        'accept': "application/json",
+        'content-type': "application/json"
+    }
+
+Generally "application/json" instructs the REST API to use the most recent external version of an end-point. To use a specific media type header:
+
+    headers = {
+        'accept': "application/vnd.blackducksoftware.user-4+json",
+        'content-type': "application/vnd.blackducksoftware.user-4+json"
+    }
+    items = bd.get_resource('dormantUsers', headers=headers)
+
+
+## <a name="direct">Direct Request</a>
+
+The session object can be accessed directly and this allows users to craft URLs as desired and send the request. It is expected that the user provides any headers and handles the response. See the very excellent [Requests documentation](https://docs.python-requests.org/en/latest/user/quickstart).
+
+    response = bd.session.get("/api/projects?offset=0&limit=10")
+
+    response.raise_for_status()
+    d = response.json()
+    items = d['items']
+
+Additionally to see the requests, set the logging level to DEBUG
+
+    logging.basicConfig(
+        level=logging.DEBUG,
+        format='[%(asctime)s] {%(module)s:%(lineno)d} %(levelname)s - %(message)s'
+    )
+
+
+## <a name="password">Password Authentication</a>
+
+Username/password authentication is not recommended and it may be deprecated in the future. It is recommended to use the more secure access token authentication instead.
+
+However, it is still possible to authenticate via username/password if required:
+
+    from blackduck import Client
+    from blackduck.Client import HubSession
+    from blackduck.Authentication import CookieAuth
+    import logging
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format='[%(asctime)s] {%(module)s:%(lineno)d} %(levelname)s - %(message)s'
+    )
+
+    base_url = "https://your.blackduck.url"
+    session = HubSession(base_url, timeout=15.0, retries=3, verify=False)
+    auth = CookieAuth(session, username="sysadmin", password="PASSWORD")
+
+    bd = Client(
+        base_url=base_url,
+        session=session,
+        auth=auth,
+        # verify=False  # TLS certificate verification
+    )
