@@ -64,7 +64,7 @@ Returns:
 
 ## <a name="checked">def checked_request(method, url, name='', **kwargs):</a>
 
-Utility method to request from endpoint and return json result.
+Utility method to request from url endpoint and return json result.
 
 Arguments:
 * method (str): http request type e.g. 'get', 'post', etc.
