@@ -4,7 +4,7 @@ The Client class is a binding to Blackduck's REST API that provides a robust con
 
 At the REST API level, the Client class provides a consistent way to discover and traverse public resources, uses a [generator](https://wiki.python.org/moin/Generators) to fetch all items using pagination, and automatically renews the bearer token.
 
-Note that unlike HubRestApi's HubInstance, Client does not provide a multitude of methods to simplify specific end-point use.
+Note that unlike HubRestApi's HubInstance, Client does not provide a multitude of methods to simplify specific end-point use. Instead it encourages the user delegate as much functionality as possible to the underlying session.
 
 It is designed to provide a solid foundation especially suited for long-running scripts.
 
@@ -16,9 +16,11 @@ It is designed to provide a solid foundation especially suited for long-running 
   * [List Resources](#list_resources)
   * [Get Resource](#get_resource)
 * [Advanced Usage](#advanced)
+  * [Parameters](#parameters)
   * [Media Types](#media)
   * [Direct Request](#direct) 
   * [Password Authentication](#password)
+* [API Reference](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference)
 
 # <a name="installation">Installation</a>
 
@@ -38,10 +40,12 @@ Save the token and provide it to Client. In the following example, the token is 
     from blackduck import Client
     import logging
     import os
+    from pprint import pprint
+    import sys
 
     logging.basicConfig(
         level=logging.INFO,
-        format='[%(asctime)s] {%(module)s:%(lineno)d} %(levelname)s - %(message)s'
+        format="[%(asctime)s] {%(module)s:%(lineno)d} %(levelname)s - %(message)s"
     )
 
     bd = Client(
@@ -50,27 +54,18 @@ Save the token and provide it to Client. In the following example, the token is 
         # verify=False  # TLS certificate verification
     )
 
-    for project in bd.get_resource('projects'):
-        print(project.get('name'))
-
 
 ## <a name="list_resources">List Resources</a>
 
 Blackduck's REST API provides a way to discover and traverse available resources identified by name. To take advantage of this mechanism, Client provides two key methods: **list_resources()** and **get_resource()**
 
-    def list_resources(parent=None)
-        # parent (json/dict) = if None, list root level resources
+### [def list_resources(parent=None)](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference#list)
 
 To fetch what public resources are available, use the method list_resources() which returns a Python dict.
-
-    from pprint import pprint
 
     pprint(bd.list_resources())  # resources available at the root level
 
 For an object returned from get_resource(), one can invoke list_resources() on it to see what sub-resources are available.
-
-    from pprint import pprint
-    import sys
 
     for project in bd.get_resource('projects'):
         pprint(bd.list_resources(project))
@@ -84,12 +79,9 @@ To see the URL for the resource itself use the 'href' key:
 
 ## <a name="get_resource">Get Resource</a>
 
-To fetch a resource use get_resource(name). Pass in the name (str) provided by an earlier list_resources() call.
+### [def get_resource(name, parent=None, items=True)](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference#get)
 
-    def get_resource(name, parent=None, items=True)
-        # name (str) = resource name
-        # parent (json/dict) = if None, get resource at root level
-        # items (bool) = get all items via generator
+To fetch a resource pass in the name (str) provided by an earlier list_resources() call.
 
 If the resource is paginated it will automatically return a [generator](https://wiki.python.org/moin/Generators) that will fetch items as required and eventually will return all items. This generator can naturally be used in a for loop:
 
@@ -111,6 +103,30 @@ If the resource is not paginated pass items=False and a dict will be returned:
 # <a name="advanced">Advanced Usage</a>
 
 This covers a few key advanced topics that are relevant to a user more familiar with the REST API.
+
+## <a name="parameters">Parameters</a>
+
+Parameters are set using 'params' of [session.request](https://docs.python-requests.org/en/latest/user/quickstart/?highlight=parameters#passing-parameters-in-urls). To fetch all users sorted by firstname:
+
+    params = {
+        'sort': 'firstname'
+    }
+    bd.get_resource('users', params=params)  # constructs url /api/users?sort=firstname
+
+It is possible to provide multiple values for the same key. To fetch all users with the letters 't' AND 'e' in the 'userName':
+
+    params = {
+        'q': ["userName:t", "userName:e"]
+    }
+    bd.get_resource('users', params=params)  # constructs url: /api/users?q=userName:t&q=userName:e
+
+A more complicated example to get all users with 'e' in the userName AND 'test' in the email, sorting the results by firstname:
+
+    params = {
+        'q': ["userName:e", "email:test"],
+        'sort': 'firstname',
+    }
+    bd.get_resource('users', params=params)  # constructs url: /api/users?q=userName:t&q=userName:e&sort=firstname
 
 ## <a name="media">Media Types</a>
 
