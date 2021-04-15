@@ -1,10 +1,10 @@
 # Introduction
 
-The Client class is a binding to Blackduck's REST API that provides a robust connection backed by a [Session](https://docs.python-requests.org/en/master/user/advanced/#session-objects) object. The user specifies a base URL, timeout, retries, proxies, and TLS verification upon initialization and these attributes are persisted across all requests.
+The Client class is a binding to Blackduck's REST API that provides a robust connection backed by a [Requests session](https://docs.python-requests.org/en/master/user/advanced/#session-objects) object. The user specifies a base URL, timeout, retries, proxies, and TLS verification upon initialization and these attributes are persisted across all requests.
 
 At the REST API level, the Client class provides a consistent way to discover and traverse public resources, uses a [generator](https://wiki.python.org/moin/Generators) to fetch all items using pagination, and automatically renews the bearer token.
 
-Note that unlike HubRestApi's HubInstance, Client does not provide a multitude of methods to simplify specific end-point use. Instead it encourages the user delegate as much functionality as possible to the underlying session.
+Note that unlike HubInstance (from HubRestApi.py), Client does not provide a method for each and every endpoint. Instead it only provides a handful of core methods and then encourages the user to leverage the functionality provided by the underlying [Requests session](https://docs.python-requests.org/en/master/user/advanced/#session-objects) and to be comfortable working at that level.
 
 It is designed to provide a solid foundation especially suited for long-running scripts.
 
