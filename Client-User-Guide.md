@@ -130,7 +130,7 @@ A more complicated example to get all users with 'e' in the userName AND 'test' 
 
 ## <a name="media">Media Types</a>
 
-By default, the following media type headers are sent with every get_resource() call:
+By default, the following media type headers are sent with every request:
 
     headers = {
         'accept': "application/json",
@@ -177,7 +177,7 @@ However, it is still possible to authenticate via username/password if required:
 
     logging.basicConfig(
         level=logging.INFO,
-        format='[%(asctime)s] {%(module)s:%(lineno)d} %(levelname)s - %(message)s'
+        format="[%(asctime)s] {%(module)s:%(lineno)d} %(levelname)s - %(message)s"
     )
 
     verify = False  # TLS certificate verification
