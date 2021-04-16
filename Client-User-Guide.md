@@ -193,6 +193,14 @@ For example:
         # more fine grained error handling here; otherwise:
         bd.http_error_handler(err)
 
+or something like this:
+
+    r = bd.session.post("/api/projects", json=project_data)
+    if r.status_code == 201:
+        print(f"created project {r.links['project']['url']}")
+    else:
+        bd.http_error_handler(err)
+
 
 ## <a name="delete">Delete</a>
 
@@ -211,7 +219,7 @@ Use the underlying session to DELETE data. For example use this construct:
 or something like this:
 
     r = bd.session.delete(project_url)
-    if r.status_code == 201:
+    if r.status_code == 204:
         print("deleted project")
     elif r.status_code == 404:
         print("not found")
