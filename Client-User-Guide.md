@@ -43,7 +43,6 @@ Save the token and provide it to Client. In the following example, the token is 
     import logging
     import os
     from pprint import pprint
-    import sys
 
     logging.basicConfig(
         level=logging.INFO,
@@ -71,7 +70,7 @@ For an object returned from get_resource(), one can invoke list_resources() on i
 
     for project in bd.get_resource('projects'):
         pprint(bd.list_resources(project))
-        sys.exit(0)
+        quit(0)
 
 To see the URL for the resource itself use the 'href' key:
 
@@ -132,18 +131,19 @@ A more complicated example to get all users with 'e' in the userName AND 'test' 
 
 ## <a name="media">Media Types</a>
 
-By default, the following media type headers are sent with every request:
+By default, if no 'accept' nor 'content-type' headers are specified with a GET request, the following default media type headers will be inserted:
 
     headers = {
         'accept': "application/json",
         'content-type': "application/json"
     }
 
-Generally "application/json" instructs the REST API to use the most recent external version of an end-point. To use a specific media type header:
+Generally "application/json" instructs the REST API to use the most recent external version of an end-point. These headers will work with _most_ (but unfortunately not all) endpoints.
+
+To use a specific media type header specify one of 'accept', 'content-type' (or some combination of both) as required. For example:
 
     headers = {
-        'accept': "application/vnd.blackducksoftware.user-4+json",
-        'content-type': "application/vnd.blackducksoftware.user-4+json"
+        'accept': "application/vnd.blackducksoftware.user-4+json"
     }
     items = bd.get_resource('dormantUsers', headers=headers)
 
