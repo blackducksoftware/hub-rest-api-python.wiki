@@ -18,7 +18,9 @@ It is designed to provide a solid foundation especially suited for long-running 
 * [Advanced Usage](#advanced)
   * [Parameters](#parameters)
   * [Media Types](#media)
-  * [Direct Request](#direct) 
+  * [Direct Request](#direct)
+  * [Post](#post)
+  * [Delete](#delete)
   * [Password Authentication](#password)
 * [API Reference](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference)
 
@@ -102,7 +104,7 @@ If the resource is not paginated pass items=False and a dict will be returned:
 
 # <a name="advanced">Advanced Usage</a>
 
-This covers a few key advanced topics that are relevant to a user more familiar with the REST API.
+This covers advanced topics that are relevant to a user more familiar with the REST API.
 
 ## <a name="parameters">Parameters</a>
 
@@ -153,8 +155,15 @@ The underlying session can be accessed directly and this allows a user to custom
     response = bd.session.get("/api/projects?offset=0&limit=10")
 
     response.raise_for_status()
-    d = response.json()
-    items = d['items']
+    json_data = response.json()
+    items = json_data['items']
+
+As the above construct of get, check, and convert to json is such a common pattern when fetching data, there is a helper method get_json() to streamline to a single call but preserve underlying error handling of HTTPErrors and JSONDecodeErrors.
+
+### [def get_json(url, **kwargs)](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference#json)
+
+    json_data = bd.get_json("/api/projects?offset=0&limit=10")
+    items = json_data['items']
 
 Additionally to see the requests sent to the server, set the logging level to DEBUG
 
@@ -162,6 +171,52 @@ Additionally to see the requests sent to the server, set the logging level to DE
         level=logging.DEBUG,
         ...
     )
+
+
+## <a name="post">Post</a>
+
+Use the underlying session to POST data. The dictionary passed to session.post **must** use the named parameter 'json'.
+
+For example:
+
+    project_data = {
+        'name': "test project",
+        'description': "some description",
+        'projectLevelAdjustments': True,
+    }
+
+    try:
+        r = bd.session.post("/api/projects", json=project_data)
+        r.raise_for_status()
+        print(f"created project {r.links['project']['url']}")
+    except requests.HTTPError as err:
+        # more fine grained error handling here; otherwise:
+        bd.http_error_handler(err)
+
+
+## <a name="delete">Delete</a>
+
+Use the underlying session to DELETE data. For example use this construct:
+
+    try:
+        r = bd.session.delete(project_url)
+        r.raise_for_status()
+        print("deleted project")
+    except requests.HTTPError as err:
+        if err.response.status_code == 404:
+            print("not found")
+        else:
+            bd.http_error_handler(err)
+
+or something like this:
+
+    r = bd.session.delete(project_url)
+    if r.status_code == 201:
+        print("deleted project")
+    elif r.status_code == 404:
+        print("not found")
+    else:
+        bd.http_error_handler(r)
 
 
 ## <a name="password">Password Authentication</a>
