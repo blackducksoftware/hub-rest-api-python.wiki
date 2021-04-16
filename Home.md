@@ -9,3 +9,4 @@ There are two implementations available:
 ## Important Pages
 * [Client User Guide](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-User-Guide)
 * [Client API Reference](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference)
+* [Maintainers Build Test and Distribute](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Maintainers-Build-Test-and-Distribute)
