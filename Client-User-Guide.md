@@ -158,7 +158,7 @@ The underlying session can be accessed directly and this allows a user to custom
     json_data = response.json()
     items = json_data['items']
 
-As the above construct of get, check, and convert to json is such a common pattern when fetching data, there is a helper method get_json() to streamline to a single call but preserve underlying error handling of HTTPErrors and JSONDecodeErrors.
+As the above construct of http get, check response, and decode the json to a dict is such a common pattern when fetching data, there is a helper method get_json() to streamline to a single call but preserve underlying error handling of HTTPErrors and JSONDecodeErrors.
 
 ### [def get_json(url, **kwargs)](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference#json)
 
@@ -175,7 +175,7 @@ Additionally to see the requests sent to the server, set the logging level to DE
 
 ## <a name="post">Post</a>
 
-Use the underlying session to POST data. The dictionary passed to session.post **must** use the named parameter 'json'.
+Use the underlying session to POST data. The dict passed to session.post **must** use the named parameter 'json'.
 
 For example:
 
