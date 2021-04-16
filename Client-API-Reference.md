@@ -11,8 +11,9 @@ Methods:
 * [list_resources](#list)
 * [get_resource](#get)
 * [get_metadata](#meta)
-* [checked_request](#checked)
+* [get_json](#json)
 * [get_items](#items)
+* [http_error_handler](#error)
 
 ## <a name="init">def \_\_init\_\_(token=None, base_url=None, session=None, auth=None, verify=True, timeout=15.0, retries=3):</a>
 
@@ -62,29 +63,32 @@ Arguments:
 Returns:
 * dict/json: named resource metadata
 
-## <a name="checked">def checked_request(method, url, name='', **kwargs):</a>
+## <a name="json">def get_json(url, **kwargs):</a>
 
-Utility method to request from url endpoint and return json result.
+Utility method to streamline GET request to url endpoint and return json result but preserve underlying error handling.
 
 Arguments:
-* method (str): http request type e.g. 'get', 'post', etc.
 * url (str): of endpoint
-* name (str, optional): for informational purposes in case of error. Defaults to ''.
 * **kwargs: passed to [session.request](https://docs.python-requests.org/en/latest/api)
 
 Returns:
 * json/dict: requested object
 
-## <a name="items">def get_items(url, page_size=100, name='', **kwargs):</a>
+## <a name="items">def get_items(url, page_size=100, **kwargs):</a>
 
 Fetch all items using pagination.
 
 Arguments:
 * url (str): of endpoint
 * page_size (int): Number of items to get per page. Defaults to 100.
-* name (str, optional): for informational purposes in case of error. Defaults to ''.
 * **kwargs: passed to [session.request](https://docs.python-requests.org/en/latest/api)
 
 Yields:
 * generator(dict/json): of items
 
+## <a name="error">def http_error_handler(r):</a>
+
+Handle an unexpected HTTPError or Response by logging useful information.
+
+Arguments:
+* r (requests.HTTPError OR requests.Response): to handle
