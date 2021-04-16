@@ -1,29 +1,11 @@
 # HUB REST API Python
 
-Wrapper for common HUB API queries. 
-Upon initialization Bearer tocken is obtained and used for all subsequent calls
+The hub-rest-api-python library provides Python bindings for Hub REST API.
 
-Usage: 
-```
-    from blackduck.HubRestApi import HubInstance
-    
-    username="sysadmin"
-    password="blackduck"
-    urlbase="https://ec2-34-201-23-208.compute-1.amazonaws.com"
-    
-    hub = HubInstance(urlbase, username, password, insecure=True)
-    
-    projects = hub.get_projects()
-```    
+There are two implementations available:
+1. Legacy HubInstance class (in HubRestApi.py)
+2. New Client class (in Client.py) announced in 1.0.0
 
-## Example: 
-
-Find versions that have identical BOM and optionally delete redundant data
-
-```
-python3 duplicates.py
-```
-
-Set cleanup=True to remove redundant data
-
-#### Python 3 and requests package are required
+## Important Pages
+* [Client User Guide](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-User-Guide)
+* [Client API Reference](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference)
