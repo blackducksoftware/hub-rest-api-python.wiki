@@ -150,7 +150,7 @@ To use a specific media type header specify one of 'accept', 'content-type' (or 
 
 ## <a name="direct">Direct Request</a>
 
-The underlying session can be accessed directly and this allows a user to customize the URL directly to send an arbitrary request. It is expected that the user provides any headers and handles the response object. See the very excellent [Requests documentation](https://docs.python-requests.org/en/latest/user/quickstart).
+The underlying session can be accessed directly and this allows a user to customize the URL to send an arbitrary request. It is expected that the user provides any headers and handles the response object. See the very excellent [Requests documentation](https://docs.python-requests.org/en/latest/user/quickstart). Requests is the #1 downloaded and used Python library for good reason and we encourage you to spend a few hours to learn more about it (if you haven't done so already) and leverage it when working with the REST API.
 
     response = bd.session.get("/api/projects?offset=0&limit=10")
 
@@ -165,12 +165,16 @@ As the above construct of http get, check response, and decode the json to a dic
     json_data = bd.get_json("/api/projects?offset=0&limit=10")
     items = json_data['items']
 
-Additionally to see the requests sent to the server, set the logging level to DEBUG
+In addition to list_resources() and get_resource(), the Client purposely exposes the underlying requests layer so that the user can comfortably work with the request(), get(), put(), post(), and delete() methods.
+
+To see the requests sent to the server, set the logging level to DEBUG
 
     logging.basicConfig(
         level=logging.DEBUG,
         ...
     )
+
+    # DEBUG - https://your.blackduck.url:443 "GET /api/projects?offset=0&limit=100 HTTP/1.1" 200 None
 
 
 ## <a name="post">Post</a>
@@ -205,6 +209,9 @@ or something like this:
 ## <a name="delete">Delete</a>
 
 Use the underlying session to DELETE data. For example use this construct:
+
+    # specific project
+    project_url = "https://your.blackduck.url/api/projects/c177cb7d-8942-484a-a203-9c2b0582c186"
 
     try:
         r = bd.session.delete(project_url)
