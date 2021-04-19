@@ -4,7 +4,7 @@ The Client class is a binding to Blackduck's REST API that provides a robust con
 
 At the REST API level, the Client class provides a consistent way to discover and traverse public resources, uses a [generator](https://wiki.python.org/moin/Generators) to fetch all items using pagination, and automatically renews the bearer token.
 
-Note that unlike HubInstance (from HubRestApi.py), Client does not provide a method for each and every endpoint. Instead it only provides a handful of core methods and then encourages the user to leverage the functionality provided by the underlying [Requests session](https://docs.python-requests.org/en/master/user/advanced/#session-objects) and to be comfortable working at that level.
+Note that unlike HubInstance (from HubRestApi.py), Client does not provide a method for each and every endpoint. Instead it only provides a handful of core methods and then encourages the user to leverage the functionality provided by the underlying [Requests session](https://docs.python-requests.org/en/master/user/advanced/#session-objects) and to be comfortable working at that level. See [Client versus HubInstance Comparison](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-versus-HubInstance-Comparison).
 
 It is designed to provide a solid foundation especially suited for long-running scripts.
 
