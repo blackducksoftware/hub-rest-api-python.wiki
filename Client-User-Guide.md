@@ -28,7 +28,7 @@ It is designed to provide a solid foundation especially suited for long-running 
 
 Python 3 is required. Use pip to install the library from [PyPI](https://pypi.org/project/blackduck).
 
-`pip install blackduck`
+`pip3 install blackduck`
 
 
 # <a name="quickstart">Quickstart</a>
