@@ -8,11 +8,11 @@ Ultimately it provides a solid foundation especially suited for long-running scr
 
 Methods:
 * [\_\_init\_\_](#init)
-* [list_resources](#list)
-* [get_resource](#get)
-* [get_metadata](#meta)
-* [get_json](#json)
-* [get_items](#items)
+* [list_resources](#list)(parent)
+* [get_resource](#get)(name, parent, items)
+* [get_metadata](#meta)(name, parent)
+* [get_json](#json)(url)
+* [get_items](#items)(url, page_size)
 * [http_error_handler](#error)
 
 ## <a name="init">def \_\_init\_\_(token=None, base_url=None, session=None, auth=None, verify=True, timeout=15.0, retries=3):</a>
