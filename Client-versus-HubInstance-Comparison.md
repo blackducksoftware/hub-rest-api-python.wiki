@@ -7,7 +7,7 @@
 | timeout | Supported | Not supported |
 | retries | Supported | Not supported |
 | TLS certificate verification | Set once, persisted | Same |
-| Bearer token | Automatically renewed before expiry | Expires after two hours with no renewal |
+| Bearer token | Automatically renewed before expiry | Expires after two hours; must re-instantiate HubInstance to renew|
 | Base URL | Set once and automatically prepended to every request | User must provide with every request |
 | Endpoint methods | **No endpoint specific methods are provided.** Instead Client defines a core set of methods that generically apply across the entire REST API. See the [Client API Reference](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference). | Over one hundred methods for many endpoints e.g. get_projects(), create_project(), get_project_versions(), etc... |
 | Resources | Discover and traverse _meta/links with [list_resources()](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference#list) and [get_resource()](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference#get) | User to manually traverse |
