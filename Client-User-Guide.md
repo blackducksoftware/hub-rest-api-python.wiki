@@ -127,7 +127,7 @@ A more complicated example to get all users with 'e' in the userName AND 'test' 
         'q': ["userName:e", "email:test"],
         'sort': 'firstname',
     }
-    bd.get_resource('users', params=params)  # constructs url: /api/users?q=userName:t&q=userName:e&sort=firstname
+    bd.get_resource('users', params=params)  # constructs url: /api/users?q=userName:e&q=email:test&sort=firstname
 
 ## <a name="media">Media Types</a>
 
