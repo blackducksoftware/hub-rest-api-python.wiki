@@ -210,8 +210,7 @@ or something like this:
 
 Use the underlying session to DELETE data. For example use this construct:
 
-    # specific project
-    project_url = "https://your.blackduck.url/api/projects/c177cb7d-8942-484a-a203-9c2b0582c186"
+    project_url = "/api/projects/c177cb7d-8942-484a-a203-9c2b0582c186"  # for a specific project
 
     try:
         r = bd.session.delete(project_url)
