@@ -150,6 +150,8 @@ To use a specific media type header specify one of 'accept', 'content-type' (or 
 
 ## <a name="direct">Direct Request</a>
 
+In addition to list_resources() and get_resource(), the Client purposely exposes the underlying requests layer so that the user can comfortably work with the request(), get(), put(), post(), and delete() methods.
+
 The underlying session can be accessed directly and this allows a user to customize the URL to send an arbitrary request. It is expected that the user provides any headers and handles the response object. See the very excellent [Requests documentation](https://docs.python-requests.org/en/latest/user/quickstart). Requests is the #1 downloaded and used Python library for good reason and we encourage you to spend a few hours to learn more about it (if you haven't done so already) and leverage it when working with the REST API.
 
     response = bd.session.get("/api/projects?offset=0&limit=10")
@@ -164,8 +166,6 @@ As the above construct of http get, check response, and decode the json to a dic
 
     json_data = bd.get_json("/api/projects?offset=0&limit=10")
     items = json_data['items']
-
-In addition to list_resources() and get_resource(), the Client purposely exposes the underlying requests layer so that the user can comfortably work with the request(), get(), put(), post(), and delete() methods.
 
 To see the requests sent to the server, set the logging level to DEBUG
 
@@ -203,7 +203,7 @@ or something like this:
     if r.status_code == 201:
         print(f"created project {r.links['project']['url']}")
     else:
-        bd.http_error_handler(err)
+        bd.http_error_handler(r)
 
 
 ## <a name="delete">Delete</a>
