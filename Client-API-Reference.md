@@ -34,6 +34,8 @@ Arguments:
 
 List named resources that can be fetched.
 
+The names and corresponding URLs are extracted from the parent's json_data['_meta']['links'].
+
 Arguments:
 * parent (dict/json): resource object from prior get_resource invocations. Defaults to None (for root /api/ base).
 
@@ -43,6 +45,13 @@ Returns:
 ## <a name="get">def get_resource(name, parent=None, items=True, **kwargs):</a>
 
 Fetch a named resource.
+
+In essence, streamline the following to a single call:
+
+    resources_dict = list_resources(name, parent)
+    url = resources_dict[name]
+    return get_items(url)  # if items=True
+    return get_json(url)  # if items=False
 
 Arguments:
 * name (str): resource name i.e. specific key from list_resources()
@@ -57,6 +66,10 @@ Returns:
 
 Fetch resource metadata and other useful data such as totalCount.
 
+In essence:
+
+    return get_resource(name, parent, params={'limit': 1})
+
 Arguments:
 * name (str): resource name i.e. specific key from list_resources()
 * parent (dict/json): resource object from prior get_resource() call. Use None for root /api/ base.
@@ -67,7 +80,13 @@ Returns:
 
 ## <a name="json">def get_json(url, **kwargs):</a>
 
-Utility method to streamline GET request to url endpoint and return json result but preserve underlying error handling.
+GET request to url endpoint and return json result but preserve underlying error handling.
+
+In essence, streamline the following to a single call:
+
+    r = bd.session.get(url)
+    r.raise_for_status()
+    return r.json()
 
 Arguments:
 * url (str): of endpoint
@@ -78,7 +97,7 @@ Returns:
 
 ## <a name="items">def get_items(url, page_size=100, **kwargs):</a>
 
-Fetch all items using pagination.
+Send necessary GET requests to url endpoint to progressive fetch all items using pagination. Automatically provide the necessary offset and limit parameters.
 
 Arguments:
 * url (str): of endpoint
