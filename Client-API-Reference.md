@@ -68,7 +68,7 @@ Fetch resource metadata and other useful data such as totalCount.
 
 In essence:
 
-    return get_resource(name, parent, params={'limit': 1})
+    return get_resource(name, parent, items=False, params={'limit': 1})
 
 Arguments:
 * name (str): resource name i.e. specific key from list_resources()
