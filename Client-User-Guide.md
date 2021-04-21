@@ -20,6 +20,7 @@ It is designed to provide a solid foundation especially suited for long-running 
   * [Media Types](#media)
   * [Direct Request](#direct)
   * [Post](#post)
+  * [Put](#put)
   * [Delete](#delete)
   * [Password Authentication](#password)
 * [API Reference](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference)
@@ -202,6 +203,40 @@ or something like this:
     r = bd.session.post("/api/projects", json=project_data)
     if r.status_code == 201:
         print(f"created project {r.links['project']['url']}")
+    else:
+        bd.http_error_handler(r)
+
+
+## <a name="put">Put</a>
+
+Use the underlying session to PUT data. The dict passed to session.put **must** use the named parameter 'json'.
+
+For example:
+
+    project_url = "/api/projects/c177cb7d-8942-484a-a203-9c2b0582c186"  # for a specific project
+
+    project_data = {
+        'name': "test project",
+        'description': "some other description",
+    }
+
+    try:
+        r = bd.session.put(project_url, json=project_data)
+        r.raise_for_status()
+        print("updated project")
+    except requests.HTTPError as err:
+        if err.response.status_code == 404:
+            print("not found")
+        else:
+            bd.http_error_handler(err)
+
+or something like this:
+
+    r = bd.session.put(project_url, json=project_data)
+    if r.status_code == 200:
+        print("updated project")
+    elif r.status_code == 404:
+        print("not found")
     else:
         bd.http_error_handler(r)
 
