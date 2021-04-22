@@ -88,6 +88,8 @@ In essence, get_json streamlines the following to a single call:
     r.raise_for_status()
     return r.json()
 
+Proper error handling done by get_json will check for HTTPErrors and JSONDecodeErrors and will log the Response object's status code and content body before re-raising the exception. This informs the user to a proper course of action much more effectively than a stack trace alone.
+
 Arguments:
 * url (str): of endpoint
 * **kwargs: passed to [session.request](https://docs.python-requests.org/en/latest/api)
