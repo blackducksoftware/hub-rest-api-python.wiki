@@ -22,6 +22,7 @@ It is designed to provide a solid foundation especially suited for long-running 
   * [Post](#post)
   * [Put](#put)
   * [Delete](#delete)
+  * [Import As](#import)
   * [Password Authentication](#password)
 * [API Reference](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference)
 
@@ -161,7 +162,7 @@ The underlying session can be accessed directly and this allows a user to custom
     json_data = response.json()
     items = json_data['items']
 
-As the above construct of http get, check response, and decode the json to a dict is such a common pattern when fetching data, there is a helper method get_json() to streamline to a single call but preserve underlying error handling of HTTPErrors and JSONDecodeErrors.
+As the above construct of http get, check response, and decode the json to a dict is ubiquitous when fetching data, there is a helper method get_json() to streamline to a single call but preserve underlying error handling of HTTPErrors and JSONDecodeErrors.
 
 ### [def get_json(url, **kwargs)](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference#json)
 
@@ -266,6 +267,17 @@ or something like this:
         print("not found")
     else:
         bd.http_error_handler(r)
+
+
+## <a name="import">Import As</a>
+
+If your code is already using a class named Client, use Python's import as to avoid a name clash:
+
+    from blackduck import Client as HubClient
+
+    bd = HubClient(
+       ...
+    )
 
 
 ## <a name="password">Password Authentication</a>
