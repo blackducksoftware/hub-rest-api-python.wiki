@@ -46,7 +46,7 @@ Returns:
 
 Fetch a named resource.
 
-In essence, streamline the following to a single call:
+In essence, get_resource streamlines the following to a single call:
 
     resources_dict = list_resources(name, parent)
     url = resources_dict[name]
@@ -66,7 +66,7 @@ Returns:
 
 Fetch resource metadata and other useful data such as totalCount.
 
-In essence:
+In essence get_metadata is short for:
 
     return get_resource(name, parent, items=False, params={'limit': 1})
 
@@ -82,7 +82,7 @@ Returns:
 
 GET request to url endpoint and return json result but preserve underlying error handling.
 
-In essence, streamline the following to a single call:
+In essence, get_json streamlines the following to a single call:
 
     r = bd.session.get(url)
     r.raise_for_status()
