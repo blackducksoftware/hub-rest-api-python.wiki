@@ -1,12 +1,6 @@
 # class Client
 
-A binding to Blackduck's REST API that provides a robust connection backed by a session object. A base URL, timeout, retries, proxies, and TLS verification are set upon initialization and these attributes are persisted across all requests.
-
-At the REST API level, it provides a consistent way to discover and traverse public resources, uses a generator to fetch all items using pagination, and automatically renews the bearer token.
-
-Client encourages usage at the requests layer i.e. directly calling request(), get(), put(), post(), and delete() methods.
-
-Ultimately it provides a solid foundation especially suited for long-running scripts.
+This part of the documentation covers all the primary methods within the Client class.
 
 Methods:
 * [\_\_init\_\_](#init)
