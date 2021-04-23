@@ -58,7 +58,7 @@ Arguments:
 * **kwargs: passed to [session.request](https://docs.python-requests.org/en/latest/api)
 
 Returns:
-* list (items=True) or dict (items=False) formed from returned json
+* generator (items=True) or dict (items=False) containing returned json
 
 ### Example
 
