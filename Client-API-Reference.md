@@ -42,16 +42,20 @@ Arguments:
 Returns:
 * dict(str -> str): of public resource names to urls. To obtain the url to the parent itself, use key 'href'.
 
+### Example
+
+    for project in bd.get_resource('projects'):
+        resource_dict = bd.list_resources(project)
+
+        # Obtain url to the parent itself
+        url = resource_dict['href']  # e.g. /api/projects/de69a1e2-a703-44a9-8e9d-c3b8472972cb
+
+        # Obtain url for the project versions
+        url = resource_dict['versions']  # e.g. /api/projects/de69a1e2-a703-44a9-8e9d-c3b8472972cb/versions
+
 ## <a name="get">def get_resource(name, parent=None, items=True, **kwargs):</a>
 
 Fetch a named resource.
-
-In essence, get_resource streamlines the following to a single call:
-
-    resources_dict = list_resources(name, parent)
-    url = resources_dict[name]
-    return get_items(url)  # if items=True
-    return get_json(url)  # if items=False
 
 Arguments:
 * name (str): resource name i.e. specific key from list_resources()
@@ -62,13 +66,20 @@ Arguments:
 Returns:
 * list (items=True) or dict (items=False) formed from returned json
 
+### behind the scenes
+
+    get_resource(name, parent)
+
+is equivalent to:
+
+    resources_dict = list_resources(name, parent)
+    url = resources_dict[name]
+    return get_items(url)  # if items=True
+    return get_json(url)  # if items=False
+
 ## <a name="meta">def get_metadata(name, parent=None, **kwargs):</a>
 
 Fetch resource metadata and other useful data such as totalCount.
-
-In essence get_metadata is short for:
-
-    return get_resource(name, parent, items=False, params={'limit': 1})
 
 Arguments:
 * name (str): resource name i.e. specific key from list_resources()
@@ -78,15 +89,21 @@ Arguments:
 Returns:
 * dict/json: named resource metadata
 
+### Example
+
+    for project in bd.get_resource('projects'):
+        m = get_metadata('versions', project)
+        print(m['totalCount'])
+
+is a shortcut for:
+
+    for project in bd.get_resource('projects'):
+        m = get_resource('versions', project, items=False, params={'limit': 1})
+        print(m['totalCount'])
+
 ## <a name="json">def get_json(url, **kwargs):</a>
 
 GET request to url endpoint and return json result but preserve underlying error handling.
-
-In essence, get_json streamlines the following to a single call:
-
-    r = bd.session.get(url)
-    r.raise_for_status()
-    return r.json()
 
 Proper error handling done by get_json will check for HTTPErrors and JSONDecodeErrors and will log the Response object's status code and content body before re-raising the exception. This informs the user to a proper course of action much more effectively than a stack trace alone.
 
@@ -96,6 +113,16 @@ Arguments:
 
 Returns:
 * json/dict: requested object
+
+### Example
+
+    items = bd.get_json("/api/projects?offset=0&limit=100")['items']
+
+is in essence the following (with added error handling):
+
+    r = bd.session.get("/api/projects?offset=0&limit=100")
+    r.raise_for_status()
+    items = r.json()['items']
 
 ## <a name="items">def get_items(url, page_size=100, **kwargs):</a>
 
