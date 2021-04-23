@@ -66,20 +66,32 @@ Arguments:
 Returns:
 * list (items=True) or dict (items=False) formed from returned json
 
-### behind the scenes
+### Example
 
-    get_resource(name, parent)
+    for project in bd.get_resource('projects'):
+        print(project['name'])
 
 is equivalent to:
 
-    resources_dict = list_resources(name, parent)
-    url = resources_dict[name]
-    return get_items(url)  # if items=True
-    return get_json(url)  # if items=False
+    resources_dict = list_resources()
+    url = resources_dict['projects']
+    for project in bd.get_items(url):
+        print(project['name'])
+
+**An example that is not paginated:**
+
+    reg_dict = bd.get_resource('registration', items=False)
+
+is equivalent to:
+
+    resources_dict = bd.list_resources()
+    url = resources_dict['registration']
+    reg_dict = bd.get_json(url)
+
 
 ## <a name="meta">def get_metadata(name, parent=None, **kwargs):</a>
 
-Fetch resource metadata and other useful data such as totalCount.
+Fetch named resource metadata and other useful data such as totalCount.
 
 Arguments:
 * name (str): resource name i.e. specific key from list_resources()
@@ -93,13 +105,13 @@ Returns:
 
     for project in bd.get_resource('projects'):
         m = get_metadata('versions', project)
-        print(m['totalCount'])
+        print("Num versions: " + m['totalCount'])
 
 is a shortcut for:
 
     for project in bd.get_resource('projects'):
         m = get_resource('versions', project, items=False, params={'limit': 1})
-        print(m['totalCount'])
+        print("Num versions: " + m['totalCount'])
 
 ## <a name="json">def get_json(url, **kwargs):</a>
 
@@ -118,7 +130,7 @@ Returns:
 
     items = bd.get_json("/api/projects?offset=0&limit=100")['items']
 
-is in essence the following (with added error handling):
+is much safer than (due to added error handling) but is in essence the following:
 
     r = bd.session.get("/api/projects?offset=0&limit=100")
     r.raise_for_status()
@@ -136,9 +148,33 @@ Arguments:
 Yields:
 * generator(dict/json): of items
 
+### Example
+
+    for project in bd.get_items("/api/projects"):
+        print(project['name'])
+
 ## <a name="error">def http_error_handler(r):</a>
 
 Handle an unexpected HTTPError or Response by logging useful information.
 
 Arguments:
 * r (requests.HTTPError OR requests.Response): to handle
+
+### Example
+    
+    project_url = "/api/projects/de69a1e2-a703-44a9-8e9d-c3b8472972cb"
+
+    try:
+        r = bd.session.delete(project_url)
+        r.raise_for_status()
+        print("deleted project")
+    except requests.HTTPError as err:
+        bd.http_error_handler(err)
+
+Or without exceptions:
+
+    r = bd.session.delete(project_url)
+    if r.status_code == 204:
+        print("deleted project")
+    else:
+        bd.http_error_handler(r)
