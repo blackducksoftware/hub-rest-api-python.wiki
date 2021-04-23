@@ -24,6 +24,22 @@ Arguments:
 * timeout (float): request timeout in seconds. Defaults to 15 seconds.
 * retries (int): maximum number of times to retry a request. Defaults to 3.
 
+### Example
+
+    from blackduck import Client
+
+    with open("token.txt", 'r') as tf:
+        access_token = tf.readline().strip()
+
+    bd = Client(
+        token=access_token,
+        base_url="https://your.blackduck.url",
+        verify=False,  # due to self-signed certificate
+        timeout=60.0,  # longer timeout for a large DB / bad connection
+        retries=5,  # up the retries too
+    )
+
+
 ## <a name="list">def list_resources(self, parent=None):</a>
 
 List named resources that can be fetched.
@@ -132,7 +148,7 @@ is much safer than (due to added error handling) but is in essence the following
 
 ## <a name="items">def get_items(url, page_size=100, **kwargs):</a>
 
-Send necessary GET requests to url endpoint to progressive fetch all items using pagination. Automatically provide the necessary offset and limit parameters.
+Send necessary GET requests to url endpoint to progressively fetch all items using pagination. Automatically provide the necessary offset and limit parameters.
 
 Arguments:
 * url (str): of endpoint
