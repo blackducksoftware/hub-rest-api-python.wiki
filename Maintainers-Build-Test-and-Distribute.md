@@ -4,6 +4,14 @@ You should be using [virtualenv](https://pypi.org/project/virtualenv), [virtrual
 
 Ref: [Packaging Python Projects Tutorial](https://packaging.python.org/tutorials/packaging-projects)
 
+### Prepare for release
+
+Final steps:
+* Update and commit blackduck/\_\_version\_\_.py
+* Tag the release e.g. git tag -a 1.0.2 -m "Release 1.0.2"
+* git push
+* git push --tags
+
 ### Build the blackduck packages
 To build both the source distribution package and the wheel package:
 
@@ -33,6 +41,31 @@ Requires you have an account on either/both [PyPi](https://pypi.org) and [Test P
 
 Send a request to gsnyder@synopsys.com or gsnyder2007@gmail.com if you want to be listed as a package maintainer.
 
+#### To Test PyPI
+
+Upload to Test PyPI:
+
+```
+twine upload --repository-url https://test.pypi.org/legacy dist/*
+```
+
+Then try installing it from Test PyPI
+
+Uninstall all packages:
+
+```
+pip freeze > req.txt
+pip uninstall -r req.txt -y
+rm req.txt
+pip list  (ensure just pip and setuptools are installed)
+```
+
+Install:
+
+```
+pip install --index-url https://test.pypi.org/simple blackduck
+```
+
 #### To PyPI
 
 Upload to PyPI:
@@ -45,20 +78,6 @@ Then try installing it from PyPI
 
 ```
 pip3 install blackduck
-```
-
-#### To Test PyPI
-
-Upload to Test PyPI:
-
-```
-twine upload --repository-url https://test.pypi.org/legacy/ dist/*
-```
-
-Then try installing it from Test PyPI
-
-```
-pip install --index-url https://test.pypi.org/simple/ blackduck
 ```
 
 ## Install package locally
