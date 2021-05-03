@@ -46,7 +46,7 @@ Send a request to gsnyder@synopsys.com or gsnyder2007@gmail.com if you want to b
 Upload to Test PyPI:
 
 ```
-twine upload --repository-url https://test.pypi.org/legacy dist/*
+twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 ```
 
 Then try installing it from Test PyPI
