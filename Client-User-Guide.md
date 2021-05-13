@@ -171,7 +171,7 @@ As the above construct of http get, check response, and decode the json to a dic
     json_data = bd.get_json("/api/projects?offset=0&limit=10")
     items = json_data['items']
 
-To see the requests sent to the server, set the logging level to DEBUG
+To see the request responses from the server, set the logging level to DEBUG
 
     logging.basicConfig(
         level=logging.DEBUG,
