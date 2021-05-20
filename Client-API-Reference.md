@@ -146,13 +146,13 @@ is much safer than (due to added error handling) but is in essence the following
     r.raise_for_status()
     items = r.json()['items']
 
-## <a name="items">def get_items(url, page_size=100, **kwargs):</a>
+## <a name="items">def get_items(url, page_size=250, **kwargs):</a>
 
 Send necessary GET requests to url endpoint to progressively fetch all items using pagination. Automatically provide the necessary offset and limit parameters.
 
 Arguments:
 * url (str): of endpoint
-* page_size (int): Number of items to get per page. Defaults to 100.
+* page_size (int): Number of items to get per page. Defaults to 250.
 * **kwargs: passed to [session.request](https://docs.python-requests.org/en/latest/api)
 
 Yields:
