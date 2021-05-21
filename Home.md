@@ -11,5 +11,6 @@ See a side-by-side [Client versus HubInstance Comparison](https://github.com/bla
 ## Important Pages
 * [Client User Guide](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-User-Guide)
 * [Client API Reference](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-API-Reference)
+* [Client Release Notes](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-Release-Notes)
 * [Client versus HubInstance Comparison](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Client-versus-HubInstance-Comparison)
 * [Maintainers Build Test and Distribute](https://github.com/blackducksoftware/hub-rest-api-python/wiki/Maintainers-Build-Test-and-Distribute)
