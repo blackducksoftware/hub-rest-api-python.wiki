@@ -1,3 +1,7 @@
+### 1.0.4
+Jun 14, 2021
+* (HubInstance) Added VULNERABILITY_MATCH category to vulnerability reports
+
 ### 1.0.3
 May 20, 2021
 * Optimization: Increase default page size from 100 to 250
