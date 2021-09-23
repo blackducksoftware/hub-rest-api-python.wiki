@@ -11,7 +11,8 @@ Methods:
 * [get_items](#items)(url, page_size)
 * [http_error_handler](#error)
 
-## <a name="init">def \_\_init\_\_(token=None, base_url=None, session=None, auth=None, verify=True, timeout=15.0, retries=3):</a>
+# <a name="init">\_\_init\_\_</a>
+```def __init__(token=None, base_url=None, session=None, auth=None, verify=True, timeout=15.0, retries=3):```
 
 Instantiates a new Client with a binding to Blackduck's REST API.
 
@@ -24,7 +25,7 @@ Arguments:
 * timeout (float): request timeout in seconds. Defaults to 15 seconds.
 * retries (int): maximum number of times to retry a request. Defaults to 3.
 
-### Example
+**Example**
 
     from blackduck import Client
 
@@ -40,7 +41,8 @@ Arguments:
     )
 
 
-## <a name="list">def list_resources(self, parent=None):</a>
+# <a name="list">list_resources</a>
+```def list_resources(self, parent=None):```
 
 List named resources that can be fetched.
 
@@ -52,7 +54,7 @@ Arguments:
 Returns:
 * dict(str -> str): of public resource names to urls. To obtain the url to the parent itself, use key 'href'.
 
-### Example
+**Example**
 
     for project in bd.get_resource('projects'):
         resource_dict = bd.list_resources(project)
@@ -63,7 +65,8 @@ Returns:
         # Obtain url for the project versions
         url = resource_dict['versions']  # e.g. /api/projects/de69a1e2-a703-44a9-8e9d-c3b8472972cb/versions
 
-## <a name="get">def get_resource(name, parent=None, items=True, **kwargs):</a>
+# <a name="get">get_resource</a>
+```def get_resource(name, parent=None, items=True, **kwargs):```
 
 Fetch a named resource.
 
@@ -76,7 +79,7 @@ Arguments:
 Returns:
 * generator (items=True) or dict (items=False) containing returned json
 
-### Example
+**Example**
 
     for project in bd.get_resource('projects'):
         print(project['name'])
@@ -99,7 +102,8 @@ is equivalent to:
     reg_dict = bd.get_json(url)
 
 
-## <a name="meta">def get_metadata(name, parent=None, **kwargs):</a>
+# <a name="meta">get_metadata</a>
+```def get_metadata(name, parent=None, **kwargs):```
 
 Fetch named resource metadata and other useful data such as totalCount.
 
@@ -111,7 +115,7 @@ Arguments:
 Returns:
 * dict/json: named resource metadata
 
-### Example
+**Example**
 
     for project in bd.get_resource('projects'):
         m = get_metadata('versions', project)
@@ -123,7 +127,8 @@ is a shortcut for:
         m = get_resource('versions', project, items=False, params={'limit': 1})
         print("Num versions: " + m['totalCount'])
 
-## <a name="json">def get_json(url, **kwargs):</a>
+# <a name="json">get_json</a>
+```def get_json(url, **kwargs):```
 
 GET request to url endpoint and return json result but preserve underlying error handling.
 
@@ -136,7 +141,7 @@ Arguments:
 Returns:
 * json/dict: requested object
 
-### Example
+**Example**
 
     items = bd.get_json("/api/projects?offset=0&limit=100")['items']
 
@@ -146,7 +151,8 @@ is much safer than (due to added error handling) but is in essence the following
     r.raise_for_status()
     items = r.json()['items']
 
-## <a name="items">def get_items(url, page_size=250, **kwargs):</a>
+# <a name="items">get_items</a>
+```def get_items(url, page_size=250, **kwargs):```
 
 Send necessary GET requests to url endpoint to progressively fetch all items using pagination. Automatically provide the necessary offset and limit parameters.
 
@@ -158,19 +164,20 @@ Arguments:
 Yields:
 * generator(dict/json): of items
 
-### Example
+**Example**
 
     for project in bd.get_items("/api/projects"):
         print(project['name'])
 
-## <a name="error">def http_error_handler(r):</a>
+# <a name="error">http_error_handler</a>
+```def http_error_handler(r):```
 
 Handle an unexpected HTTPError or Response by logging useful information.
 
 Arguments:
 * r (requests.HTTPError OR requests.Response): to handle
 
-### Example
+**Example**
     
     project_url = "/api/projects/de69a1e2-a703-44a9-8e9d-c3b8472972cb"
 
