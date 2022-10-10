@@ -118,13 +118,13 @@ Returns:
 **Example**
 
     for project in bd.get_resource('projects'):
-        m = get_metadata('versions', project)
+        m = bd.get_metadata('versions', project)
         print("Num versions: " + m['totalCount'])
 
 is a shortcut for:
 
     for project in bd.get_resource('projects'):
-        m = get_resource('versions', project, items=False, params={'limit': 1})
+        m = bd.get_resource('versions', project, items=False, params={'limit': 1})
         print("Num versions: " + m['totalCount'])
 
 # <a name="json">get_json</a>
